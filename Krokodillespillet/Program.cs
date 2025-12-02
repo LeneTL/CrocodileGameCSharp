@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.Design;
-using System.Threading.Tasks.Sources;
-
+﻿
 namespace Krokodillespillet
 {
     internal class Program
@@ -8,73 +6,136 @@ namespace Krokodillespillet
         static void Main()
         {
             
+            Variables variables = new Variables(); 
             Console.WriteLine("Crocodile Game!");
             Console.WriteLine("Which number is bigger? (< or >) Or maybe they're the same? (=)");
-            RandomizedNumbers();
+            RandomizedNumbers(variables);
         }
-
-        static int RandomizedNumbers()
+        static void RandomizedNumbers(Variables variables)
         {
             Random rand = new Random();
-            int number1 = rand.Next(1, 11);
-            int number2 = rand.Next(1, 11);
-            int Score = 0;
+            variables.Number1 = rand.Next(1, 11);
+            variables.Number2 = rand.Next(1, 11);
 
-            Console.WriteLine($"{number1} _ {number2}");
-            //I WANT TO CUT THE FUNCTION HERE AND MAKE A Answer() Function
+            Console.WriteLine($"{variables.Number1} _ {variables.Number2}");
+            Answer(variables);
+        }
+
+        static void Answer(Variables variables)
+        {
             string Answer = Console.ReadLine();
             if (Answer == ">")
             {
-                if (number1 > number2)
+                if (variables.Number1 > variables.Number2)
                 {
-                    Score++;
-                    Console.WriteLine($"Right!\nYour Score is: {Score}!");
+                    variables.Score++;
+                    Console.WriteLine($"Right!\nYour Score is: {variables.Score}!");
                 }
-                else if (number1 < number2)
+                else if (variables.Number1 <= variables.Number2)
                 {
-                    Score--;
-                    Console.WriteLine($"Wrong\nYour Score is: {Score}...");
+                    variables.Score--;
+                    Console.WriteLine($"Wrong\nYour Score is: {variables.Score}...");
                 }
 
-                Main();
-                return Score;
+                RandomizedNumbers(variables);
             }
             else if (Answer == "<")
             {
-                if (number1 < number2)
+                if (variables.Number1 < variables.Number2)
                 {
-                    Score++;
-                    Console.WriteLine($"Right!\nYour Score is: {Score}!");
+                    variables.Score++;
+                    Console.WriteLine($"Right!\nYour Score is: {variables.Score}!");
                 }
-                else if (number1 > number2)
+                else if (variables.Number1 > variables.Number2)
                 {
-                    Score--;
-                    Console.WriteLine($"Wrong\nYour Score is: {Score}...");
+                    variables.Score--;
+                    Console.WriteLine($"Wrong\nYour Score is: {variables.Score}...");
                 }
 
-                Main();
-                return Score;
+                RandomizedNumbers(variables);
             }
             else if (Answer == "=")
             {
-                if (number1 == number2)
+                if (variables.Number1 == variables.Number2)
                 {
-                    Score++;
-                    Console.WriteLine($"Right!\nYour Score is: {Score}!");
+                    variables.Score++;
+                    Console.WriteLine($"Right!\nYour Score is: {variables.Score}!");
                 }
                 else
                 {
-                    Score--;
-                    Console.WriteLine($"Wrong\nYour Score is: {Score}...");
+                    variables.Score--;
+                    Console.WriteLine($"Wrong\nYour Score is: {variables.Score}...");
                 }
 
-                Main();
-                return Score;
+                RandomizedNumbers(variables);
             }
             else
             {
-                Console.WriteLine($"That's not an answer\nYour Score ended at: {Score}...");
+                Console.WriteLine($"That's not an answer\nYour Score ended at: {variables.Score}...");
             }
         }
     }
 }
+        //static int RandomizedNumbers()
+        //{
+        //    Random rand = new Random();
+        //    int number1 = rand.Next(1, 11);
+        //    int number2 = rand.Next(1, 11);
+        //    int Score = 0;
+
+        //    Console.WriteLine($"{number1} _ {number2}");
+        //    //I WANT TO CUT THE FUNCTION HERE AND MAKE A Answer() Function
+        //    string Answer = Console.ReadLine();
+        //    if (Answer == ">")
+        //    {
+        //        if (number1 > number2)
+        //        {
+        //            Score++;
+        //            Console.WriteLine($"Right!\nYour Score is: {Score}!");
+        //        }
+        //        else if (number1 < number2)
+        //        {
+        //            Score--;
+        //            Console.WriteLine($"Wrong\nYour Score is: {Score}...");
+        //        }
+
+        //        Main();
+        //        return Score;
+        //    }
+        //    else if (Answer == "<")
+        //    {
+        //        if (number1 < number2)
+        //        {
+        //            Score++;
+        //            Console.WriteLine($"Right!\nYour Score is: {Score}!");
+        //        }
+        //        else if (number1 > number2)
+        //        {
+        //            Score--;
+        //            Console.WriteLine($"Wrong\nYour Score is: {Score}...");
+        //        }
+
+        //        Main();
+        //        return Score;
+        //    }
+        //    else if (Answer == "=")
+        //    {
+        //        if (number1 == number2)
+        //        {
+        //            Score++;
+        //            Console.WriteLine($"Right!\nYour Score is: {Score}!");
+        //        }
+        //        else
+        //        {
+        //            Score--;
+        //            Console.WriteLine($"Wrong\nYour Score is: {Score}...");
+        //        }
+
+        //        Main();
+        //        return Score;
+        //    }
+        //    else
+        //    {
+        //        Console.WriteLine($"That's not an answer\nYour Score ended at: {Score}...");
+        //    }
+        //}
